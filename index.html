@@ -15,7 +15,7 @@
       <img id="map-art" class="world-art" src="assets/winding-village.webp" alt="" fetchpriority="high">
       <div id="landmarks" class="landmarks" aria-label="Village map"></div>
       <div id="player" class="player" aria-hidden="true"><div class="sprite"></div><span class="player-gear"></span></div>
-      <div id="bird" class="bird" aria-hidden="true"><i></i><b></b></div>
+      <div id="bird" class="bird" aria-hidden="true"><div class="bird-sprite"></div></div>
     </div>
 
     <div id="castle" class="castle" hidden>
@@ -25,7 +25,7 @@
       <div class="battle-effects" aria-hidden="true">
         <div class="slash"></div><div class="pixel-hit"></div>
         <div class="dragon-fire"></div><div class="shield"></div>
-        <div class="bird battle-bird"><i></i><b></b></div><div class="wind"></div>
+        <div class="bird battle-bird"><div class="bird-sprite"></div></div><div class="wind"></div>
         <div class="meteor"></div><div class="burst"></div>
       </div>
     </div>
@@ -66,7 +66,7 @@
     </aside>
 
     <section id="dialogue" class="dialogue" aria-labelledby="speaker" hidden>
-      <div class="portrait" aria-hidden="true"><div class="bird portrait-bird"><i></i><b></b></div></div>
+      <div class="portrait" aria-hidden="true"><div class="bird portrait-bird"><div class="bird-sprite"></div></div></div>
       <div><p class="eyebrow" id="speaker">Chima · Village guide</p><p id="npc-line" aria-live="polite"></p></div>
       <button id="follow" class="primary" type="button"></button>
     </section>

@@ -111,8 +111,9 @@ function renderGear() {
     card.querySelector('.marker').textContent = found ? '✓' : '→';
   }
   const armored = collected.has('workshop');
-  player.classList.toggle('armored', armored);
-  byId('castle-player').classList.toggle('armored', armored);
+  for (const character of [player, byId('castle-player'), document.querySelector('.player-portrait'), document.querySelector('.room-character')]) {
+    character.classList.toggle('armored', armored);
+  }
   const ready = collected.size === stops.length;
   byId('count').textContent = collected.size + ' / ' + stops.length;
   byId('castle-label').textContent = ready ? 'Enter the castle' : 'Collect 4 items to unlock';
@@ -141,6 +142,8 @@ function guideTo(next, intro = false) {
 }
 
 function flyTo(stop) {
+  const headingLeft = stop.label[0] < (parseFloat(bird.style.left) || castle.label[0]);
+  bird.dataset.face = headingLeft ? 'left' : 'right';
   bird.style.left = stop.label[0] + '%';
   bird.style.top = Math.max(7, stop.label[1] - 7) + '%';
 }
@@ -272,6 +275,7 @@ function restart() {
   delete castleScene.dataset.effect;
   battleAction.disabled = false;
   byId('follow').disabled = false;
+  bird.dataset.face = 'right';
   bird.style.left = castle.label[0] + '%';
   bird.style.top = '10%';
   renderGear();

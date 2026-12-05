@@ -59,16 +59,16 @@ h1 em{font-style:normal;color:var(--gold)}
 .castle-stop{margin-top:7px}
 .castle-stop:disabled{color:#ded6b8}
 .player,.castle-player{position:absolute;z-index:2;width:clamp(28px,4.2vw,64px);aspect-ratio:2/3;translate:-50% -88%}
-.sprite{width:100%;height:100%;background:url(assets/scout.png) left center/400% 100% no-repeat;image-rendering:pixelated;filter:drop-shadow(2px 3px #29262080)}
+.sprite{width:100%;height:100%;background:var(--jeffrey-art,url(assets/jeffrey.png)) left center/400% 100% no-repeat;image-rendering:pixelated;filter:drop-shadow(2px 3px #29262080)}
 .player.walking .sprite{animation:walk .46s steps(4) infinite}
 .player[data-face=left] .sprite{transform:scaleX(-1)}
 .player-gear{position:absolute;right:0;bottom:17%;color:#ffe3a0;font:700 18px/1 var(--pixel);text-shadow:2px 2px #372733}
 @keyframes walk{to{background-position:133.3333% 0}}
-.bird{position:absolute;z-index:4;left:45%;top:10%;width:28px;height:21px;translate:-50% -50%;transition:left .83s cubic-bezier(.22,.8,.41,1),top .83s cubic-bezier(.22,.8,.41,1);filter:drop-shadow(2px 2px #373322)}
-.bird i,.bird b{display:block;position:absolute;width:100%;height:100%;background:#f5f5ef;clip-path:polygon(0 47%,18% 47%,18% 62%,34% 62%,34% 29%,61% 29%,61% 12%,82% 12%,82% 34%,100% 34%,100% 48%,83% 48%,83% 75%,64% 75%,64% 90%,31% 90%,31% 80%,11% 80%,11% 64%,0 64%);animation:glow .6s ease-in-out infinite alternate}
-.bird b{width:12px;height:12px;top:8px;left:9px;background:#191e25;clip-path:polygon(0 0,100% 0,100% 55%,55% 55%,55% 100%,0 100%);transform-origin:90% 10%;animation:flap .21s steps(2) infinite alternate}
-.bird::after{content:"";position:absolute;top:6px;right:7px;width:3px;height:3px;background:#121721}
-@keyframes flap{to{transform:rotate(80deg) scaleY(.75)}}
+.bird{position:absolute;z-index:4;left:45%;top:10%;width:34px;aspect-ratio:6/5;translate:-50% -50%;transition:left .83s cubic-bezier(.22,.8,.41,1),top .83s cubic-bezier(.22,.8,.41,1);filter:drop-shadow(2px 2px #373322)}
+.bird-sprite{width:100%;height:100%;background:url(assets/chima.png) left center/400% 100% no-repeat;image-rendering:pixelated;animation:wingbeats .48s steps(4) infinite}
+.bird[data-face=left] .bird-sprite{transform:scaleX(-1)}
+.portrait-bird .bird-sprite{animation-duration:.95s}
+@keyframes wingbeats{to{background-position:133.3333% 0}}
 @keyframes glow{to{opacity:.65}}
 .dialogue,.battle{position:absolute;z-index:6;background:#14271ff5;border:2px solid #bea06b;box-shadow:4px 4px #0a150fa8}
 .dialogue{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:13px;left:50%;bottom:21px;translate:-50%;width:min(680px,calc(100% - 32px));padding:11px 13px}
@@ -133,7 +133,6 @@ dialog::backdrop{background:#071412a6;backdrop-filter:blur(2px)}
   .welcome-content h1{font-size:clamp(40px,9vw,72px);margin:8px 0 12px}.welcome-copy{margin-bottom:11px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.armored::after{content:"";position:absolute;z-index:1;top:45%;left:25%;width:50%;height:20%;background:linear-gradient(#f8df9f 0 24%,#ad8c65 24% 72%,#756173 72%);clip-path:polygon(0 0,32% 0,32% 22%,69% 22%,69% 0,100% 0,100% 63%,82% 63%,82% 100%,18% 100%,18% 63%,0 63%);pointer-events:none}
 
 /* The sprite stays alive between player actions. */
 .player:not(.walking) .sprite,.castle-player .sprite{animation:idle 1s steps(2) infinite alternate}
@@ -145,12 +144,17 @@ dialog::backdrop{background:#071412a6;backdrop-filter:blur(2px)}
 .scene[data-room=gallery] .reward-art{animation:inspect 1.2s .65s steps(3) infinite alternate}
 @keyframes wireframe{to{background-size:100% 100%,150% 100%}}
 @keyframes inspect{to{translate:15px -13px;rotate:-18deg}}
-.scene-armor{display:none;position:absolute;top:43%;left:21%;width:58%;height:23%;z-index:2;background:linear-gradient(#fff0b0 0 19%,#ce9d62 19% 62%,#927495 62%);clip-path:polygon(0 0,28% 0,28% 20%,72% 20%,72% 0,100% 0,100% 65%,82% 65%,82% 100%,18% 100%,18% 65%,0 65%)}
-.scene[data-room=workshop] .scene-armor{display:block;animation:put-on 1.08s .35s steps(7) both}
+.armored{--jeffrey-art:url(assets/jeffrey-armored.png)}
+.scene-armor{display:none;position:absolute;z-index:3;top:39%;left:24%;width:57%;aspect-ratio:1;background:url(assets/item-armor.png) center/contain no-repeat;opacity:0;image-rendering:pixelated}
+.scene[data-room=workshop] .room-character:not(.armored) .scene-armor{display:block;animation:put-on 1.08s .35s steps(7) both}
+.scene[data-room=workshop] .room-character:not(.armored)::after{content:"";position:absolute;inset:0;background:url(assets/jeffrey-armored.png) left center/400% 100% no-repeat;image-rendering:pixelated;animation:armor-reveal 1.42s steps(1,end) both}
+.scene[data-room=workshop] .room-character:not(.armored) .sprite{animation:hide-under-armor 1.42s steps(1,end) both}
+@keyframes put-on{0%{translate:52px -10px;opacity:0}15%{opacity:1}86%{translate:0 0;opacity:1}100%{translate:0 0;opacity:0}}
+@keyframes armor-reveal{from{opacity:0}to{opacity:1}}
+@keyframes hide-under-armor{from{opacity:1}to{opacity:0}}
 .scene[data-room=workshop] .scene-prop{background:#4d394d;color:#f2c478;border-color:#694044}
 .scene[data-room=workshop] .reward-art{display:none}
 .scene[data-room=workshop] .sprite{animation:brace .8s .66s steps(3) both,idle .8s 1.5s steps(2) infinite alternate}
-@keyframes put-on{0%{translate:52px -11px;opacity:.5}75%{translate:0 -3px;filter:brightness(1.8)}100%{translate:0 0;opacity:1}}
 @keyframes brace{35%{scale:1.04 .91}75%{scale:.96 1.02}}
 .scene[data-room=library] .reward-art{animation:page-turn 1s .7s steps(4) infinite alternate}
 .scene[data-room=library] .room-character .sprite{animation:reading 1s .65s steps(3) infinite alternate}
@@ -288,4 +292,8 @@ dialog::backdrop{background:#071412a6;backdrop-filter:blur(2px)}
   .ending{padding-inline:18px}
   .book-shelf{column-gap:17px}
   .open-book{--wing-width:19px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .scene[data-room=workshop] .room-character:not(.armored) .sprite{opacity:0}
 }
