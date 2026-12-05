@@ -93,11 +93,10 @@ h1 em{font-style:normal;color:var(--gold)}
 dialog{width:min(620px,calc(100% - 30px));max-height:calc(100dvh - 28px);padding:0;border:2px solid #ad8551;background:#172820;color:var(--cream);box-shadow:5px 6px #0f180dc4;overscroll-behavior:contain}
 dialog::backdrop{background:#071412a6;backdrop-filter:blur(2px)}
 .room-top{display:flex;align-items:center;justify-content:space-between;padding:8px 13px}
-.scene{height:123px;position:relative;overflow:hidden;background:linear-gradient(var(--tint) 72%,#684c3b 72% 77%,#a77f5b 77%);border-block:2px solid #a98757}
+.scene{height:clamp(142px,24vh,208px);position:relative;overflow:hidden;background:linear-gradient(var(--tint) 72%,#684c3b 72% 77%,#a77f5b 77%);border-block:2px solid #a98757}
 .room-character{position:absolute;width:43px;height:64px;bottom:6px;left:calc(50% - 54px);animation:enter .7s ease-out both}
 .room-character .sprite{animation:walk .35s steps(4) 2}
 .scene-prop{position:absolute;left:calc(50% + 7px);bottom:16px;width:60px;height:53px;display:grid;place-items:center;color:var(--accent);background:#fff0cd;border:4px solid #5f4134;box-shadow:4px 4px #654a39;font:700 29px/1 var(--pixel)}
-.scene[data-room=library] .scene-prop{background:repeating-linear-gradient(90deg,#8862a3 0 5px,#663d32 5px 7px,#999c52 7px 13px,#663d32 13px 15px,#d59055 15px 21px);border-bottom-width:8px}
 .reward-art,.sparkle{position:absolute;color:#ffe58d;text-shadow:2px 2px #5b4431;font:700 28px/1 var(--pixel);animation:float .8s ease-in-out infinite alternate}
 .reward-art{bottom:11px;right:-15px;animation-delay:.7s}
 .sparkle{left:calc(50% + 74px);bottom:46px}
@@ -124,7 +123,7 @@ dialog::backdrop{background:#071412a6;backdrop-filter:blur(2px)}
   .pin{padding:3px 4px}.pin::after{height:5vh}
 }
 @media(max-width:550px){
-  .game[data-mode=village]{background:linear-gradient(#17282088,#13251caa),url(assets/winding-village.webp) center/cover}
+  .game[data-mode=village]{background:linear-gradient(#17282088,#13251caa),url(assets/slate-village.webp) center/cover}
   .game[data-mode=village] .world{top:33px;bottom:225px;mask-image:linear-gradient(transparent,#000 7% 90%,transparent)}
   .dialogue{min-height:115px}
 }
@@ -156,10 +155,6 @@ dialog::backdrop{background:#071412a6;backdrop-filter:blur(2px)}
 .scene[data-room=workshop] .reward-art{display:none}
 .scene[data-room=workshop] .sprite{animation:brace .8s .66s steps(3) both,idle .8s 1.5s steps(2) infinite alternate}
 @keyframes brace{35%{scale:1.04 .91}75%{scale:.96 1.02}}
-.scene[data-room=library] .reward-art{animation:page-turn 1s .7s steps(4) infinite alternate}
-.scene[data-room=library] .room-character .sprite{animation:reading 1s .65s steps(3) infinite alternate}
-@keyframes page-turn{to{translate:9px -6px;scale:.45 1}}
-@keyframes reading{to{rotate:8deg;translate:0 2px}}
 .scene[data-room=apothecary] .reward-art{animation:cast .95s .56s steps(5) infinite}
 .scene[data-room=apothecary] .sparkle{animation:cast 1.2s .8s steps(5) infinite}
 @keyframes cast{0%{opacity:.3;translate:-11px 5px;scale:.6}65%{opacity:1;translate:15px -18px;scale:1.35}100%{opacity:0;translate:26px -25px;scale:.9}}
@@ -174,7 +169,7 @@ dialog::backdrop{background:#071412a6;backdrop-filter:blur(2px)}
 .pixel-hit{left:57%;top:var(--hit-y);width:7px;height:7px;background:#e33e61;box-shadow:12px -10px #ff6280,23px -17px #b93156,13px 13px #be3051,30px 11px #fa6781,38px -2px #e94a67}
 .castle[data-effect=sword] .pixel-hit{animation:scatter .5s .26s steps(7) both}
 .castle[data-effect=sword] .dragon{animation:recoil .52s .25s steps(7) both}
-.dragon-fire,.meteor{width:clamp(24px,5vw,76px);aspect-ratio:1;clip-path:polygon(25% 0,75% 0,75% 13%,88% 13%,88% 26%,100% 26%,100% 72%,85% 72%,85% 87%,71% 87%,71% 100%,27% 100%,27% 86%,12% 86%,12% 73%,0 73%,0 25%,12% 25%,12% 13%,25% 13%);background:radial-gradient(circle,#fffad3 12%,#ffd254 35%,#fa802b 59%,#b83841 75%)}
+.dragon-fire{width:clamp(24px,5vw,76px);aspect-ratio:1;clip-path:polygon(25% 0,75% 0,75% 13%,88% 13%,88% 26%,100% 26%,100% 72%,85% 72%,85% 87%,71% 87%,71% 100%,27% 100%,27% 86%,12% 86%,12% 73%,0 73%,0 25%,12% 25%,12% 13%,25% 13%);background:radial-gradient(circle,#fffad3 12%,#ffd254 35%,#fa802b 59%,#b83841 75%)}
 .dragon-fire{left:var(--fire-x);top:var(--fire-y)}
 .shield{left:30%;top:var(--hero-y);width:clamp(26px,6vw,87px);aspect-ratio:4/5;clip-path:polygon(0 10%,50% 0,100% 10%,100% 57%,75% 83%,50% 100%,25% 83%,0 57%);background:radial-gradient(ellipse,#f9faff 8%,#96e6ff 26%,#477bba 56%,#e2d399 64%)}
 .castle[data-effect=counter] .dragon{animation:breathe .64s steps(6) both}
@@ -185,12 +180,7 @@ dialog::backdrop{background:#071412a6;backdrop-filter:blur(2px)}
 .wind{left:39%;top:calc(var(--hit-y) - 8%);width:clamp(45px,10vw,140px);height:14px;border-radius:50%;background:#d9fbff;box-shadow:-17px 16px #8cdbd5,17px -15px #f6ffda}
 .castle[data-effect=gust] .wind{animation:gust .65s .35s ease-out both}
 .castle[data-effect=gust] .dragon{animation:recoil .55s .56s steps(7) both}
-.meteor{left:60%;top:42%;width:clamp(56px,12vw,166px)}
 .burst{left:62%;top:var(--hit-y);width:clamp(60px,14vw,180px);aspect-ratio:1;clip-path:polygon(43% 0,57% 0,58% 33%,93% 17%,100% 33%,70% 48%,100% 64%,85% 78%,61% 64%,55% 100%,39% 95%,42% 66%,13% 79%,0 64%,32% 48%,2% 30%,15% 15%,42% 36%);background:#ffc95d}
-.castle[data-effect=meteor] .castle-player{animation:summon 1.05s ease both}
-.castle[data-effect=meteor] .meteor{animation:falling-fire .76s .12s ease-in both}
-.castle[data-effect=meteor] .burst{animation:burst .36s .8s steps(6) both}
-.castle[data-effect=meteor] .dragon{animation:recoil .36s .8s steps(6) both}
 @keyframes sword-lunge{35%,48%{transform:translateX(19vw) rotate(-8deg)}}
 @keyframes slash{0%,100%{opacity:0}30%,65%{opacity:1;translate:10px -16px}}
 @keyframes scatter{0%{opacity:1}70%{opacity:1}100%{opacity:0;translate:36px 29px}}
@@ -200,9 +190,6 @@ dialog::backdrop{background:#071412a6;backdrop-filter:blur(2px)}
 @keyframes guard{0%,100%{opacity:0}20%,70%{opacity:1}55%{scale:1.12}}
 @keyframes bird-strike{0%{translate:0 -7vh}30%,76%{opacity:1;translate:18vw 13vh}100%{opacity:0;translate:37vw -7vh}}
 @keyframes gust{0%{opacity:0}18%{opacity:1}85%{opacity:.8}100%{opacity:0;translate:25vw 3vh;scale:1.5}}
-@keyframes summon{30%,55%{transform:translateY(-2vh);filter:drop-shadow(0 0 12px #ffd577)}}
-@keyframes falling-fire{0%{opacity:0;translate:5vw -55vh;scale:.5}24%,83%{opacity:1}100%{opacity:0;translate:0 13vh;scale:1.12}}
-@keyframes burst{0%{opacity:1;scale:.45}100%{opacity:0;scale:1.5}}
 #battle-action:disabled{opacity:.75}
 
 @media(max-width:760px){.castle{--fire-y:49%;--hero-y:54%;--hit-y:47%}}
@@ -297,3 +284,61 @@ dialog::backdrop{background:#071412a6;backdrop-filter:blur(2px)}
 @media(prefers-reduced-motion:reduce){
   .scene[data-room=workshop] .room-character:not(.armored) .sprite{opacity:0}
 }
+
+/* Each room uses the art of its own building. */
+.scene::before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 52%,#171a2e65),var(--interior) center 74%/cover no-repeat;image-rendering:pixelated}
+.scene[data-room=gallery]{--interior:url(assets/interior-gallery.webp)}
+.scene[data-room=workshop]{--interior:url(assets/interior-workshop.webp)}
+.scene[data-room=library]{--interior:url(assets/interior-library.webp)}
+.scene[data-room=apothecary]{--interior:url(assets/interior-apothecary.webp)}
+.scene[data-room=library] .scene-prop,.scene[data-room=library] .reward-art,.scene[data-room=library] .sparkle{display:none}
+#room:has(.scene[data-room=library]) #room-title{font-size:clamp(28px,4.6vw,39px);text-wrap:balance}
+.room-party{margin:0 0 10px;color:#ffe8b7;font-weight:700}
+
+/* Mira shares Jeffrey’s walk cycle and trails him on the map. */
+.companion{--jeffrey-art:url(assets/mira.png);position:absolute;z-index:2;aspect-ratio:2/3}
+.companion .sprite{animation:idle .95s steps(2) infinite alternate}
+.companion.walking .sprite{animation:walk .46s steps(4) infinite}
+.map-companion{width:clamp(27px,3.9vw,59px);translate:-50% -86%;margin-left:clamp(-51px,-3.2vw,-23px);margin-top:5px;transition:left .15s linear,top .15s linear,margin-left .2s}
+.map-companion[data-face=left]{margin-left:clamp(23px,3.2vw,51px)}
+.map-companion[data-face=left] .sprite{transform:scaleX(-1)}
+.room-companion{display:none;left:calc(50% + 17px);bottom:6px;width:44px}
+.scene[data-room=library] .room-companion,.scene.party-joined .room-companion{display:block}
+.scene.party-joined:not([data-room=library]) .room-companion{left:calc(50% + 101px)}
+.scene[data-room=library] .room-companion .sprite{transform:scaleX(-1)}
+.high-five-hand,.high-five-flash{position:absolute;display:none;pointer-events:none;z-index:4}
+.high-five-hand{bottom:26px;width:20px;height:7px;background:linear-gradient(90deg,#697cad 0 67%,#f0b39e 67%);box-shadow:0 2px #1d1936;transform-origin:left center}
+.room-companion .high-five-hand{bottom:24px;left:0;rotate:180deg}
+.jeffrey-hand{bottom:30px;left:calc(50% - 29px);background:linear-gradient(90deg,#62627f 0 67%,#f0b39e 67%)}
+.high-five-flash{bottom:42px;left:calc(50% - 5px);color:#ffe09a;text-shadow:0 0 9px #ff8746;font:700 30px/1 var(--pixel);opacity:0}
+.scene.high-five .high-five-hand,.scene.high-five .high-five-flash{display:block}
+.scene.high-five .jeffrey-hand{animation:reach .85s steps(6) both}
+.scene.high-five .room-companion .high-five-hand{animation:reach-mira .85s steps(6) both}
+.scene.high-five .high-five-flash{animation:high-five-flash .38s .44s steps(4) both}
+.scene.high-five .room-character{animation:high-five-jeffrey .85s steps(5) both}
+.scene.high-five .room-companion{animation:high-five-mira .85s steps(5) both}
+@keyframes reach{0%,100%{opacity:0}44%,66%{opacity:1;transform:rotate(-38deg) translateX(12px)}}
+@keyframes reach-mira{0%,100%{opacity:0}44%,66%{opacity:1;transform:rotate(39deg) translateX(7px)}}
+@keyframes high-five-jeffrey{45%,63%{translate:10px -3px}}
+@keyframes high-five-mira{45%,63%{translate:-8px -3px}}
+@keyframes high-five-flash{30%{opacity:1;scale:1.25}100%{opacity:0;translate:0 -11px}}
+
+/* Mira channels fire through her staff, then sends it across the hall. */
+.castle{--spell-x:42%;--spell-y:51%;--impact-x:59%;--impact-y:57%}
+.castle-companion{left:38%;top:70%;translate:-50% -88%;z-index:3;width:clamp(48px,6.6vw,101px)}
+.castle.first-person .castle-companion{visibility:hidden}
+.castle[data-effect=meteor] .castle-companion .sprite{background:url(assets/mira-cast.png) center/100% 100% no-repeat;animation:staff-cast .91s ease-in-out both}
+.spell-circle{left:var(--spell-x);top:var(--spell-y);width:clamp(30px,6vw,80px);aspect-ratio:1;translate:-50% -45%;border:3px dashed #8ef4f5;outline:2px solid #cfb4ff;border-radius:50%;box-shadow:0 0 19px #70dcfa,inset 0 0 10px #dca4ff}
+.meteor{left:var(--spell-x);top:var(--spell-y);width:clamp(42px,9vw,128px);aspect-ratio:1;clip-path:polygon(28% 0,72% 0,72% 10%,86% 10%,86% 24%,100% 24%,100% 73%,85% 73%,85% 88%,70% 88%,70% 100%,29% 100%,29% 91%,12% 91%,12% 75%,0 75%,0 25%,13% 25%,13% 12%,28% 12%);background:radial-gradient(circle at 54% 47%,#fffbde 0 21%,#ffdb6d 22% 46%,#ff894d 47% 61%,#e0526e 62% 72%,#7fd3fc 73%);transform-origin:center}
+.fire-ring{left:var(--impact-x);top:var(--impact-y);width:clamp(70px,18vw,240px);aspect-ratio:1;translate:-10% -36%;border:7px solid #ffe49a;border-radius:50%;box-shadow:0 0 28px #ff7246,inset 0 0 15px #f38753}
+.castle[data-effect=meteor] .spell-circle{animation:spell-circle .78s ease-out both}
+.castle[data-effect=meteor] .meteor{animation:fireball .78s .60s cubic-bezier(.38,.25,.8,1) both}
+.castle[data-effect=meteor] .fire-ring{animation:fire-ring .48s 1.28s ease-out forwards}
+.castle[data-effect=meteor] .burst{animation:burst .48s 1.28s steps(6) forwards}
+.castle[data-effect=meteor] .dragon{animation:recoil .48s 1.28s steps(6) both}
+@keyframes staff-cast{40%,65%{translate:6px -8px;filter:drop-shadow(0 0 9px #a1f5ee)}}
+@keyframes spell-circle{0%{opacity:0;scale:.2}35%,63%{opacity:1}100%{opacity:0;scale:1.5;rotate:75deg}}
+@keyframes fireball{0%{opacity:1;transform:translate(-50%,-50%) scale(.16)}35%{opacity:1;transform:translate(7vw,-18vh) scale(.7)}87%{opacity:1;transform:translate(18vw,-3vh) scale(1)}100%{opacity:0;transform:translate(21vw,0) scale(1.2)}}
+@keyframes fire-ring{0%{opacity:.9;scale:.28}100%{opacity:0;scale:1.25}}
+@keyframes burst{0%{opacity:1;scale:.45}100%{opacity:0;scale:1.5}}
+@media(max-width:760px){.castle{--spell-y:44%;--impact-y:48%}.castle-companion{top:60%}.scene.party-joined:not([data-room=library]) .room-companion{left:auto;right:8px}}

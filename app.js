@@ -1,28 +1,28 @@
 const stops = [
   {
     id: 'gallery', gear: 'Sword of Insight', gearIcon: '⚔', item: 'sword', glow: '#ffadad', lead: 'Start at the Art Gallery. A clear screen begins with understanding the person using it.', name: 'Art Gallery', skill: 'UI/UX design', icon: '▧',
-    accent: '#94454e', tint: '#f7e2df', label: [20, 25], door: [20, 42.3], path: [[30.5, 52], [28.8, 48.7], [22.5, 46.7], [20, 44.8]],
+    accent: '#94454e', tint: '#f7e2df', label: [18, 28], door: [18, 41.8], path: [[27.8, 51], [24.6, 48.8], [19.8, 47.4], [17.6, 44]],
     intro: 'I translate user needs and business rules into interfaces people can understand and use.',
     tasks: [['⌖', 'User journeys', 'Map key tasks and identify where people get stuck.'], ['▧', 'Wireframes and prototypes', 'Explore navigation, form states, and feedback before development.'], ['✓', 'Accessibility and validation', 'Review accessibility, test with users, and document decisions.']],
     example: 'For a multi-step request form, I’d prototype clearer labels, inline validation, and a review screen so people can catch errors before submitting.',
   },
   {
     id: 'workshop', gear: 'Workflow Armor', gearIcon: '⬟', item: 'armor', glow: '#ddbdff', lead: 'The Workshop is next. Let’s map the steps, owners, and exceptions before we change the process.', name: 'Workshop', skill: 'Workflow design', icon: '⚙',
-    accent: '#644882', tint: '#eae2f3', label: [63.3, 26], door: [63.3, 41.5], path: [[39, 51], [45.4, 51], [48.4, 50.7], [54.8, 47.8], [60.4, 45.2], [63.3, 43.5]],
+    accent: '#644882', tint: '#eae2f3', label: [59.5, 28], door: [59.5, 41.6], path: [[33, 51], [37, 50.2], [42, 51.3], [46, 49.3], [51, 47.7], [56, 45.3], [59.5, 43.8]],
     intro: 'I make processes visible so teams can discuss where work slows down and agree on a better way forward.',
     tasks: [['▦', 'Workflow mapping', 'Use swimlanes to show how roles and systems work today and how they could work.'], ['⌖', 'Bottlenecks and handoffs', 'Spot duplicated steps and places where ownership is unclear.'], ['◇', 'Decisions and exceptions', 'Show who owns each step and what to do when the usual path breaks.']],
     example: 'For an approval queue, I’d map what happens to incomplete, rejected, and overdue requests, then agree on an owner and next step for each case.',
   },
   {
-    id: 'library', gear: 'Scribe’s Spellbook', gearIcon: '▣', item: 'book', glow: '#ffda88', lead: 'Follow me to the Library. Its shelves hold the rules and decisions that keep a team aligned.', name: 'Library', skill: 'Document preparation', icon: '▤',
-    accent: '#81512e', tint: '#f5e7d5', label: [20.6, 54], door: [20.6, 74], path: [[37, 59], [41.1, 62.3], [41.6, 66.2], [38.8, 69], [34, 72.2], [31.8, 76.5], [24.6, 78], [20.7, 76]],
-    intro: 'I write documents that help teams make decisions, implement changes, and test the result.',
-    tasks: [['▤', 'Guides and specifications', 'Prepare process guides, business requirements, and functional specifications.'], ['✓', 'Testable acceptance criteria', 'Write user stories and define what a successful outcome looks like.'], ['≡', 'Decision records', 'Keep decisions, open questions, and changes in scope easy to find.']],
-    example: 'For a new status field, I’d document allowed transitions and permissions, then turn them into acceptance criteria and UAT scenarios.',
+    id: 'library', gear: 'Scribe’s Spellbook', gearIcon: '▣', item: 'book', glow: '#ffda88', lead: 'Meet Mira at the Library. Work together to turn a business requirement into a functional specification.', name: 'Library', skill: 'Functional Specifications & Collaboration', icon: '▤',
+    accent: '#81512e', tint: '#f5e7d5', label: [16, 57], door: [16, 78], path: [[25.7, 56.3], [26.1, 59.7], [31.7, 64], [34.5, 68.7], [33.3, 73], [36, 77.8], [37.7, 80.5], [34.4, 84.3], [28.3, 87.7], [23.5, 88.3], [19.4, 85.8], [16.4, 81.4]],
+    intro: 'I translate business requirements into functional specifications and review them with teammates so design, development, and QA agree on what to build.',
+    tasks: [['▤', 'Requirements to specifications', 'Translate stakeholder needs into system behavior, field rules, permissions, and exception flows.'], ['◇', 'Collaborate with teammates', 'Walk through a draft with design, engineering, and QA. Resolve gaps, assign decisions, and share the updated specification.'], ['✓', 'Testable acceptance criteria', 'Link each requirement to a testable outcome so the team can verify it in delivery and UAT.']],
+    example: 'If a request can be reopened, I’d specify which roles can reopen it, the allowed status changes, what gets logged, and the error behavior. I’d review the edge cases with teammates and turn them into acceptance criteria.',
   },
   {
     id: 'apothecary', gear: 'Alignment Potion', gearIcon: '✦', item: 'potion', glow: '#a9e5ff', lead: 'Meet me at the Apothecary. We’ll blend different stakeholder needs into one shared plan.', name: 'Apothecary', skill: 'Requirements integration', icon: '◇',
-    accent: '#355e81', tint: '#dcebf3', label: [60.3, 57], door: [60.3, 76.5], path: [[37, 59], [41.1, 62.3], [41.6, 66.2], [38.8, 69], [34, 72.2], [31.8, 76.5], [36.2, 82.7], [43.4, 85.7], [51, 84.8], [56.8, 80.9], [60.3, 78.5]],
+    accent: '#355e81', tint: '#dcebf3', label: [58, 60], door: [58, 78.2], path: [[25.7, 56.3], [26.1, 59.7], [31.7, 64], [34.5, 68.7], [33.3, 73], [36, 77.8], [40.8, 81.4], [47, 83.9], [53, 85.5], [58, 82]],
     intro: 'I bring different stakeholder needs into a shared set of requirements that a delivery team can work from.',
     tasks: [['⌕', 'Requirements discovery', 'Gather stakeholder needs through interviews, workshops, and document reviews.'], ['◇', 'Priorities and trade-offs', 'Combine overlaps, clarify conflicts, and agree on what matters most.'], ['↔', 'Traceability', 'Link agreed requirements to workflows, designs, and acceptance criteria.']],
     example: 'If operations needs faster intake and compliance needs a stronger audit trail, I’d compare options with both teams and record the agreed rules and evidence requirements.',
@@ -30,7 +30,7 @@ const stops = [
 ];
 
 const castle = {
-  id: 'castle', name: 'Analyst Castle', label: [46.4, 11], door: [46.4, 24.7], path: [[39, 51], [45.4, 51], [47.2, 45.1], [43.8, 40.8], [38.1, 36.7], [39.7, 33], [45.4, 30.1], [47.4, 27.7]],
+  id: 'castle', name: 'Analyst Castle', label: [44, 13], door: [44, 25], path: [[33, 51], [37, 50.2], [42, 51.3], [41.3, 46.8], [42.7, 42.8], [45.4, 39], [44.4, 35.5], [42, 32.5], [43.8, 29.1]],
   lead: 'You have all four items. The Ambiguity Dragon is waiting in Analyst Castle. Let’s put those skills to work.',
 };
 const opening = 'Welcome, traveler! I’m Chima. Visit four places to collect your gear, then take on the challenge at the castle.';
@@ -48,17 +48,17 @@ const encounter = [
     result: 'You prototype a clearer form and map a workflow with named owners, a missing-information route, and a decision log.',
   },
   {
-    action: 'Fireball · Validate the solution',
-    effect: 'meteor', duration: 1200,
+    action: 'Mira’s fireball · Validate the solution',
+    effect: 'meteor', duration: 1820,
     text: 'The team agrees on a draft. How will you know it works for routine, urgent, and incomplete requests?',
-    result: 'You document the agreed rules and test all three scenarios with stakeholders. The team has a shared plan and measurable acceptance criteria.',
+    result: 'You and Mira review the specification, document the rules, and test all three scenarios with stakeholders. The team has a shared plan and measurable acceptance criteria.',
   },
 ];
 
 const chronicle = [
   { title: 'Meet Jeffrey', color: '#d8a84e', text: 'I’m a business analyst. I turn complex business needs into clear decisions, usable designs, and work that teams can test.' },
   { title: 'Design & Workflows', color: '#cc8592', text: 'I map user journeys, prototype screens, and design workflows that make roles, handoffs, and exceptions easier to understand.' },
-  { title: 'Requirements & Docs', color: '#82baaa', text: 'I bring stakeholder needs together and turn them into shared requirements, specifications, and acceptance criteria.' },
+  { title: 'Requirements & Docs', color: '#82baaa', text: 'I turn shared requirements into functional specifications and review the rules, exceptions, and acceptance criteria with design, engineering, and QA.' },
   { title: 'AI-Assisted Analysis', color: '#a998d0', text: 'I use AI to organize notes, draft requirements, and surface gaps. I check the output against source material and stakeholder feedback.' },
 ];
 
@@ -69,9 +69,12 @@ const ending = byId('ending');
 const castleScene = byId('castle');
 const battleAction = byId('battle-action');
 const player = byId('player');
+const companion = byId('companion');
+const scene = byId('scene');
+const equip = byId('equip');
 const bird = byId('bird');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const spawn = [35.2, 55.3];
+const spawn = [29.4, 54.7];
 const collected = new Set();
 const visited = new Set();
 const controls = new Map();
@@ -80,13 +83,16 @@ let target;
 let destination;
 let moving = false;
 let restoreFocus;
+let roomRevision = 0;
 let epoch = 0;
 let step = 0;
 let complete = false;
 
 function paintPosition([x, y]) {
-  player.style.left = x + '%';
-  player.style.top = y + '%';
+  for (const actor of [player, companion]) {
+    actor.style.left = x + '%';
+    actor.style.top = y + '%';
+  }
 }
 
 function mode(name) {
@@ -110,6 +116,10 @@ function renderGear() {
     item.setAttribute('aria-label', item.title);
     card.querySelector('.marker').textContent = found ? '✓' : '→';
   }
+  const miraJoined = collected.has('library');
+  companion.hidden = !miraJoined;
+  byId('castle-companion').hidden = !miraJoined;
+  scene.classList.toggle('party-joined', miraJoined);
   const armored = collected.has('workshop');
   for (const character of [player, byId('castle-player'), document.querySelector('.player-portrait'), document.querySelector('.room-character')]) {
     character.classList.toggle('armored', armored);
@@ -153,7 +163,7 @@ function walkTo(point, token) {
     const start = position;
     const dx = point[0] - start[0];
     const dy = point[1] - start[1];
-    if (dx) player.dataset.face = dx < 0 ? 'left' : 'right';
+    if (dx) player.dataset.face = companion.dataset.face = dx < 0 ? 'left' : 'right';
     const duration = reducedMotion.matches ? 0 : Math.min(480, Math.hypot(dx, dy) * 12);
     if (duration < 5) {
       position = point;
@@ -186,6 +196,7 @@ async function visit(stop, trigger) {
   byId('follow').disabled = true;
   guideTo(stop);
   player.classList.add('walking');
+  companion.classList.add('walking');
   const token = epoch;
   const departure = destination ? [...destination.path].reverse() : [];
   const route = destination === stop ? [] : [...departure, spawn, ...stop.path, stop.door];
@@ -195,6 +206,7 @@ async function visit(stop, trigger) {
   moving = false;
   byId('follow').disabled = false;
   player.classList.remove('walking');
+  companion.classList.remove('walking');
   destination = stop;
   if (stop === castle) enterCastle();
   else {
@@ -205,6 +217,7 @@ async function visit(stop, trigger) {
 }
 
 function showRoom(stop) {
+  roomRevision++;
   room.style.setProperty('--accent', stop.accent);
   room.style.setProperty('--tint', stop.tint);
   room.style.setProperty('--gem', stop.glow);
@@ -212,7 +225,10 @@ function showRoom(stop) {
   byId('room-title').textContent = stop.skill;
   byId('room-description').textContent = stop.intro;
   byId('example').textContent = stop.example;
-  byId('scene').dataset.room = stop.id;
+  scene.dataset.room = stop.id;
+  const party = byId('room-party');
+  party.hidden = stop.id !== 'library';
+  party.textContent = collected.has('library') ? 'Mira is in your party.' : 'Mira · Turn a requirement into a specification together, then high-five to invite her along.';
   room.querySelector('.scene-prop').textContent = stop.id === 'library' ? '' : stop.icon;
   room.querySelector('.reward-art').textContent = stop.gearIcon;
   byId('skills').replaceChildren(...stop.tasks.map(([icon, keyword, detail]) => {
@@ -228,8 +244,9 @@ function showRoom(stop) {
     li.append(symbol, heading, description);
     return li;
   }));
-  byId('equip').textContent = collected.has(stop.id) ? 'Return to village' : 'Equip ' + stop.gear;
-  player.style.opacity = '0';
+  equip.textContent = collected.has(stop.id) ? 'Return to village' :
+    stop.id === 'library' ? 'High-five & recruit Mira' : 'Equip ' + stop.gear;
+  player.style.opacity = companion.style.opacity = '0';
   room.showModal();
   room.scrollTop = 0;
   byId('room-title').focus({ preventScroll: true });
@@ -268,6 +285,7 @@ function restart() {
   position = spawn;
   paintPosition(position);
   player.classList.remove('walking');
+  companion.classList.remove('walking');
   player.style.opacity = '';
   player.querySelector('.player-gear').textContent = '';
   byId('castle-player').className = 'castle-player';
@@ -325,16 +343,26 @@ byId('play').addEventListener('click', () => {
 byId('follow').addEventListener('click', (event) => visit(target, event.currentTarget));
 byId('restart').addEventListener('click', restart);
 byId('close').addEventListener('click', () => room.close());
-byId('equip').addEventListener('click', () => {
-  collected.add(destination.id);
-  player.querySelector('.player-gear').textContent = destination.gearIcon;
+equip.addEventListener('click', async () => {
+  const stop = destination;
+  const revision = roomRevision;
+  if (stop.id === 'library' && !collected.has(stop.id)) {
+    equip.disabled = true;
+    scene.classList.add('high-five');
+    await waitForEffect(1050);
+    if (!room.open || revision !== roomRevision) return;
+  }
+  collected.add(stop.id);
+  player.querySelector('.player-gear').textContent = stop.gearIcon;
   renderGear();
   guideTo(stops.find((stop) => !collected.has(stop.id)) ?? castle);
   restoreFocus = byId('follow');
   room.close();
 });
 room.addEventListener('close', () => {
-  player.style.opacity = '';
+  scene.classList.remove('high-five');
+  equip.disabled = false;
+  player.style.opacity = companion.style.opacity = '';
   restoreFocus?.focus();
 });
 function waitForEffect(duration) {
@@ -362,6 +390,7 @@ battleAction.addEventListener('click', async () => {
     return;
   }
   const attack = encounter[step];
+  if (attack.effect === 'meteor') byId('battle-copy').textContent = 'Mira checks the specification with Jeffrey, then charges a fireball to finish the encounter.';
   if (!await animateBattle(attack.effect, attack.duration, token)) return;
   if (attack.effect === 'sword') {
     byId('battle-copy').textContent = 'The dragon counters with a new constraint: urgent requests can’t wait in the normal queue. You shield the work in progress while designing a route for exceptions.';

@@ -1,8 +1,8 @@
 # Jeffrey’s Analyst Village
 
-An interactive business analyst portfolio built as a pixel-art RPG. Follow Chima through four skill stops covering UI/UX design, workflow design, documentation, and requirements integration. Collect equipment, apply the skills in a castle encounter, and read the four winged books in Jeffrey’s Chronicle, including an entry on AI-assisted analysis.
+An interactive business analyst portfolio built as a pixel-art RPG. Follow Chima through four skill stops covering UI/UX design, workflow design, documentation, and requirements integration. Meet the spellcaster Mira in the Library, collaborate on a functional specification, and recruit her for the castle encounter, and read the four winged books in Jeffrey’s Chronicle, including an entry on AI-assisted analysis.
 
-Public site address once GitHub Pages is enabled: [Jeffrey’s Analyst Village](https://eternalleett.github.io/personalpage/).
+Public site: [Jeffrey’s Analyst Village](https://eternalleett.github.io/personalpage/).
 
 ## Run locally
 
