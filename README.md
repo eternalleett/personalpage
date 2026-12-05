@@ -2,7 +2,7 @@
 
 An interactive business analyst portfolio built as a pixel-art RPG. Follow Chima through four skill stops covering UI/UX design, workflow design, documentation, and requirements integration. Collect equipment, apply the skills in a castle encounter, and read the four winged books in Jeffrey’s Chronicle, including an entry on AI-assisted analysis.
 
-[Play Jeffrey’s Analyst Village](https://eternalleett.github.io/personalpage/)
+Public site address once GitHub Pages is enabled: [Jeffrey’s Analyst Village](https://eternalleett.github.io/personalpage/).
 
 ## Run locally
 
@@ -22,7 +22,7 @@ Open `http://localhost:3000/` in your browser. The quest supports touch controls
 
 ## Deployment
 
-GitHub Pages serves the repository root from the `main` branch. The `.nojekyll` file enables direct serving of the static assets.
+In **Settings → Pages**, choose **Deploy from a branch**, select **main** and **/ (root)**, then save. GitHub Pages will build and publish the site. The `.nojekyll` file tells Pages to serve the static files directly.
 
 ## Credits
 
