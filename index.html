@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Jeffrey’s interactive business analyst portfolio. Visit four pixel-art buildings, collect skills, and put them to work in the castle.">
+  <meta name="theme-color" content="#172820">
+  <title>Jeffrey’s Analyst Village · Business Analyst Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main id="game" class="game" data-mode="loading">
+    <div class="world" id="world">
+      <img id="map-art" class="world-art" src="assets/winding-village.webp" alt="" fetchpriority="high">
+      <div id="landmarks" class="landmarks" aria-label="Village map"></div>
+      <div id="player" class="player" aria-hidden="true"><div class="sprite"></div><span class="player-gear"></span></div>
+      <div id="bird" class="bird" aria-hidden="true"><i></i><b></b></div>
+    </div>
+
+    <div id="castle" class="castle" hidden>
+      <img class="world-art" src="assets/throne-room.webp" alt="">
+      <div id="castle-player" class="castle-player" aria-hidden="true"><div class="sprite"></div><span class="player-gear">⚔</span></div>
+      <img id="dragon" class="dragon" src="assets/dragon.webp" alt="">
+      <div class="battle-effects" aria-hidden="true">
+        <div class="slash"></div><div class="pixel-hit"></div>
+        <div class="dragon-fire"></div><div class="shield"></div>
+        <div class="bird battle-bird"><i></i><b></b></div><div class="wind"></div>
+        <div class="meteor"></div><div class="burst"></div>
+      </div>
+    </div>
+
+    <header class="hud">
+      <div class="brand"><span class="crest" aria-hidden="true">✦</span><span>Jeffrey’s Analyst Village<small>BUSINESS ANALYST PORTFOLIO</small></span></div>
+      <section id="inventory" class="player-frame" aria-label="Jeffrey’s level and equipment" hidden>
+        <div class="player-portrait" aria-hidden="true"><div class="sprite"></div></div>
+        <div class="frame-info">
+          <div class="frame-title"><strong>Jeffrey</strong><output id="level" aria-live="polite">LEVEL 1</output></div>
+          <div id="level-bar" class="level-bar" role="progressbar" aria-label="Jeffrey’s level" aria-valuemin="1" aria-valuemax="6" aria-valuenow="1"><i></i></div>
+          <div class="frame-gear"><div id="items"></div><output id="count">0 / 4</output></div>
+        </div>
+      </section>
+      <div id="hud-actions" class="hud-actions" hidden><button id="restart" class="secondary" type="button">↺ Restart</button></div>
+    </header>
+
+    <section id="loading" class="screen loading" aria-label="Loading Analyst Village">
+      <span class="loading-star" aria-hidden="true">✦</span>
+      <p class="eyebrow" role="status">Loading Analyst Village…</p>
+      <div class="loader" aria-hidden="true"><i></i></div>
+    </section>
+
+    <section id="welcome" class="screen welcome" aria-labelledby="welcome-title" hidden>
+      <div class="welcome-content">
+        <p class="title-kicker"><span aria-hidden="true">◆ ━</span> AN INTERACTIVE PORTFOLIO <span aria-hidden="true">━ ◆</span></p>
+        <h1 id="welcome-title">Welcome to my<br><em>Analyst Village</em></h1>
+        <p class="welcome-copy">I’m Jeffrey, a business analyst. Explore how I turn complex requirements into usable designs and clear workflows.</p>
+        <button id="play" class="primary play" type="button"><span aria-hidden="true">▶</span> Play</button>
+      </div>
+      <p class="title-note"><span aria-hidden="true">✦</span> A PIXEL RPG ABOUT BUSINESS ANALYSIS <span aria-hidden="true">✦</span></p>
+    </section>
+
+    <aside id="guide" class="guide" aria-labelledby="guide-title" hidden>
+      <header><p class="eyebrow">FIELD GUIDE</p><h2 id="guide-title">Skill stops</h2></header>
+      <div id="stops"></div>
+      <button id="castle-stop" class="stop castle-stop" type="button" disabled><span aria-hidden="true">♜</span><span><strong>Analyst Castle</strong><small id="castle-label">Collect 4 items to unlock</small></span><span aria-hidden="true">→</span></button>
+    </aside>
+
+    <section id="dialogue" class="dialogue" aria-labelledby="speaker" hidden>
+      <div class="portrait" aria-hidden="true"><div class="bird portrait-bird"><i></i><b></b></div></div>
+      <div><p class="eyebrow" id="speaker">Chima · Village guide</p><p id="npc-line" aria-live="polite"></p></div>
+      <button id="follow" class="primary" type="button"></button>
+    </section>
+    <section id="battle" class="battle" aria-labelledby="battle-title" hidden>
+      <p class="eyebrow">ANALYST CASTLE</p>
+      <h2 id="battle-title">The Ambiguity Dragon</h2>
+      <div class="meter" id="meter" role="progressbar" aria-label="Challenge resolved" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0"><i></i></div>
+      <p id="battle-copy" aria-live="polite"></p>
+      <button id="battle-action" class="primary" type="button"></button>
+    </section>
+
+    <dialog id="room" aria-labelledby="room-title">
+      <div class="room-top"><span id="room-label" class="eyebrow"></span><button id="close" class="secondary" aria-label="Close details" autofocus>✕</button></div>
+      <div id="scene" class="scene" aria-hidden="true"><div class="scene-prop"></div>
+        <div class="room-character"><div class="sprite"></div><span class="reward-art"></span><span class="scene-armor"></span></div>
+        <div class="sparkle">✧</div>
+        <div class="potion-bench"><i></i><i></i><i></i><span></span></div>
+      </div>
+      <div class="room-copy">
+        <h2 id="room-title" tabindex="-1"></h2>
+        <p id="room-description"></p>
+        <ul id="skills"></ul>
+        <section class="example"><h3>Illustrative example</h3><p id="example"></p></section>
+        <button id="equip" class="primary" type="button"></button>
+      </div>
+    </dialog>
+
+    <section id="ending" class="ending" aria-labelledby="ending-title" hidden>
+      <header class="ending-head">
+        <p class="eyebrow">LEVEL MAX · QUEST COMPLETE</p>
+        <h2 id="ending-title" tabindex="-1">Jeffrey’s Chronicle</h2>
+      </header>
+      <div id="book-shelf" class="book-shelf" aria-label="Four open books"></div>
+      <nav class="profile-links" aria-label="Jeffrey’s profile links">
+        <a id="linkedin" href="https://www.linkedin.com/in/jeffrey-portfolio-placeholder/">LinkedIn (placeholder) ↗</a>
+        <a href="https://github.com/eternalleett">GitHub ↗</a>
+        <a href="assets/jeffrey-cv.pdf" download="Jeffrey-CV.pdf">Download CV ↓</a>
+      </nav>
+      <button id="return" class="primary" type="button">Return to village</button>
+    </section>
+  </main>
+</body>
+</html>
