@@ -9,7 +9,7 @@ button:disabled{cursor:default}
 :focus-visible{outline:3px solid #fff1b3;outline-offset:4px}
 p,h1,h2,h3{margin:0}
 .game{position:relative;isolation:isolate;width:100%;height:100dvh;min-height:380px;overflow:hidden}
-.world,.castle,.world-art,.landmarks,.screen{position:absolute;inset:0}
+.world,.world-map,.castle,.world-art,.landmarks,.screen{position:absolute;inset:0}
 .world-art{width:100%;height:100%;object-fit:fill;pointer-events:none}
 .world::after,.castle::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;box-shadow:inset 0 0 130px 20px #08161078;background:linear-gradient(#0a160c62,transparent 19%,transparent 72%,#0a160c50)}
 .landmarks{z-index:3;pointer-events:none}
@@ -79,10 +79,10 @@ h1 em{font-style:normal;color:var(--gold)}
 .item{width:30px;height:30px;display:grid;place-items:center;background:#0c1b15;border:1px solid #746e4d;color:#bcb28a;font:700 17px/1 var(--pixel)}
 .item[data-found=true]{background:#364a2e;color:var(--item-color);border-color:#e1ba69}
 #count{font:600 15px/1 var(--pixel)}
-.game:not([data-mode=village]) .landmarks,.game:not([data-mode=village]) .world>.bird,.game[data-mode=welcome] .player,.game[data-mode=loading] .player{visibility:hidden}
-.castle-player{left:28%;top:69%;width:clamp(50px,7vw,106px);transition:left .8s,top .8s;z-index:3}
+.game:not([data-mode=village]) .landmarks,.game:not([data-mode=village]) .world-map>.bird,.game[data-mode=welcome] .player,.game[data-mode=loading] .player{visibility:hidden}
+.castle-player{left:18%;top:69%;width:clamp(50px,7vw,106px);transition:left .8s,top .8s;z-index:3}
 .castle-player.throne{left:50%;top:52%}
-.dragon{position:absolute;z-index:2;left:57%;top:63%;width:clamp(150px,32vw,500px);max-height:55%;object-fit:contain;translate:-22% -65%;image-rendering:pixelated;animation:hover-dragon 1.8s ease-in-out infinite alternate;filter:drop-shadow(8px 11px #120f1a80)}
+.dragon{position:absolute;z-index:2;left:69%;top:63%;width:min(32vw,500px);max-height:55%;object-fit:contain;translate:-22% -65%;image-rendering:pixelated;animation:hover-dragon 1.8s ease-in-out infinite alternate;filter:drop-shadow(8px 11px #120f1a80)}
 .dragon.defeated{opacity:0;scale:.75;transition:opacity .55s,scale .55s}
 @keyframes hover-dragon{to{transform:translateY(-6px)}}
 .battle{bottom:20px;left:50%;translate:-50%;width:min(590px,calc(100% - 32px));padding:12px 16px}
@@ -124,7 +124,6 @@ dialog::backdrop{background:#071412a6;backdrop-filter:blur(2px)}
 }
 @media(max-width:550px){
   .game[data-mode=village]{background:linear-gradient(#17282088,#13251caa),url(assets/slate-village.webp) center/cover}
-  .game[data-mode=village] .world{top:33px;bottom:225px;mask-image:linear-gradient(transparent,#000 7% 90%,transparent)}
   .dialogue{min-height:115px}
 }
 @media(max-height:540px) and (orientation:landscape){
@@ -160,36 +159,37 @@ dialog::backdrop{background:#071412a6;backdrop-filter:blur(2px)}
 @keyframes cast{0%{opacity:.3;translate:-11px 5px;scale:.6}65%{opacity:1;translate:15px -18px;scale:1.35}100%{opacity:0;translate:26px -25px;scale:.9}}
 
 /* Effects are positioned against the same stage as the character and dragon. */
-.castle{--fire-x:56%;--fire-y:58%;--hero-y:63%;--hit-y:56%}
+.castle{--fire-x:67%;--fire-y:58%;--hero-y:63%;--hit-y:56%}
 .battle-effects{position:absolute;inset:0;z-index:4;pointer-events:none}
 .battle-effects>*{position:absolute;opacity:0}
 .castle[data-effect=sword] .castle-player{animation:sword-lunge .82s ease both}
-.slash{left:49%;top:var(--hit-y);width:clamp(52px,11vw,150px);aspect-ratio:1;clip-path:polygon(0 70%,32% 64%,63% 30%,73% 0,90% 13%,84% 44%,59% 74%,23% 92%,0 86%);background:linear-gradient(40deg,#ffe889,#fff 65%,#eca964)}
+.slash{left:60%;top:var(--hit-y);width:clamp(52px,11vw,150px);aspect-ratio:1;clip-path:polygon(0 70%,32% 64%,63% 30%,73% 0,90% 13%,84% 44%,59% 74%,23% 92%,0 86%);background:linear-gradient(40deg,#ffe889,#fff 65%,#eca964)}
 .castle[data-effect=sword] .slash{animation:slash .46s .15s steps(6) both}
-.pixel-hit{left:57%;top:var(--hit-y);width:7px;height:7px;background:#e33e61;box-shadow:12px -10px #ff6280,23px -17px #b93156,13px 13px #be3051,30px 11px #fa6781,38px -2px #e94a67}
+.pixel-hit{left:69%;top:var(--hit-y);width:7px;height:7px;background:#e33e61;box-shadow:12px -10px #ff6280,23px -17px #b93156,13px 13px #be3051,30px 11px #fa6781,38px -2px #e94a67}
 .castle[data-effect=sword] .pixel-hit{animation:scatter .5s .26s steps(7) both}
 .castle[data-effect=sword] .dragon{animation:recoil .52s .25s steps(7) both}
 .dragon-fire{width:clamp(24px,5vw,76px);aspect-ratio:1;clip-path:polygon(25% 0,75% 0,75% 13%,88% 13%,88% 26%,100% 26%,100% 72%,85% 72%,85% 87%,71% 87%,71% 100%,27% 100%,27% 86%,12% 86%,12% 73%,0 73%,0 25%,12% 25%,12% 13%,25% 13%);background:radial-gradient(circle,#fffad3 12%,#ffd254 35%,#fa802b 59%,#b83841 75%)}
 .dragon-fire{left:var(--fire-x);top:var(--fire-y)}
-.shield{left:30%;top:var(--hero-y);width:clamp(26px,6vw,87px);aspect-ratio:4/5;clip-path:polygon(0 10%,50% 0,100% 10%,100% 57%,75% 83%,50% 100%,25% 83%,0 57%);background:radial-gradient(ellipse,#f9faff 8%,#96e6ff 26%,#477bba 56%,#e2d399 64%)}
+.shield{left:20%;top:var(--hero-y);width:clamp(26px,6vw,87px);aspect-ratio:4/5;clip-path:polygon(0 10%,50% 0,100% 10%,100% 57%,75% 83%,50% 100%,25% 83%,0 57%);background:radial-gradient(ellipse,#f9faff 8%,#96e6ff 26%,#477bba 56%,#e2d399 64%)}
 .castle[data-effect=counter] .dragon{animation:breathe .64s steps(6) both}
 .castle[data-effect=counter] .dragon-fire{animation:fire-shot .72s .17s linear both}
 .castle[data-effect=counter] .shield{animation:guard .61s .58s steps(5) both}
-.battle-bird{left:22%;top:33%;scale:1.65;transition:none}
+.battle-effects>.battle-bird{left:25%;top:47%;opacity:1;scale:1.4;transition:none}
+.castle.first-person .battle-bird{visibility:hidden}
 .castle[data-effect=gust] .battle-bird{animation:bird-strike 1.14s ease both}
-.wind{left:39%;top:calc(var(--hit-y) - 8%);width:clamp(45px,10vw,140px);height:14px;border-radius:50%;background:#d9fbff;box-shadow:-17px 16px #8cdbd5,17px -15px #f6ffda}
+.wind{left:43%;top:calc(var(--hit-y) - 8%);width:clamp(45px,10vw,140px);height:14px;border-radius:50%;background:#d9fbff;box-shadow:-17px 16px #8cdbd5,17px -15px #f6ffda}
 .castle[data-effect=gust] .wind{animation:gust .65s .35s ease-out both}
 .castle[data-effect=gust] .dragon{animation:recoil .55s .56s steps(7) both}
-.burst{left:62%;top:var(--hit-y);width:clamp(60px,14vw,180px);aspect-ratio:1;clip-path:polygon(43% 0,57% 0,58% 33%,93% 17%,100% 33%,70% 48%,100% 64%,85% 78%,61% 64%,55% 100%,39% 95%,42% 66%,13% 79%,0 64%,32% 48%,2% 30%,15% 15%,42% 36%);background:#ffc95d}
-@keyframes sword-lunge{35%,48%{transform:translateX(19vw) rotate(-8deg)}}
+.burst{left:72%;top:var(--hit-y);width:clamp(60px,14vw,180px);aspect-ratio:1;clip-path:polygon(43% 0,57% 0,58% 33%,93% 17%,100% 33%,70% 48%,100% 64%,85% 78%,61% 64%,55% 100%,39% 95%,42% 66%,13% 79%,0 64%,32% 48%,2% 30%,15% 15%,42% 36%);background:#ffc95d}
+@keyframes sword-lunge{35%,48%{transform:translateX(42vw) rotate(-8deg)}}
 @keyframes slash{0%,100%{opacity:0}30%,65%{opacity:1;translate:10px -16px}}
 @keyframes scatter{0%{opacity:1}70%{opacity:1}100%{opacity:0;translate:36px 29px}}
 @keyframes recoil{25%{transform:translateX(2vw) rotate(3deg);filter:brightness(1.55) saturate(1.45)}55%{transform:translateX(-.55vw)}}
 @keyframes breathe{36%{transform:translateX(-1vw) scale(1.03)}}
-@keyframes fire-shot{0%{opacity:1;translate:0 0}80%{opacity:1;translate:-24vw 6vh}100%{opacity:0;translate:-24vw 6vh;scale:1.25}}
+@keyframes fire-shot{0%{opacity:1;translate:0 0}80%{opacity:1;translate:-46vw 6vh}100%{opacity:0;translate:-46vw 6vh;scale:1.25}}
 @keyframes guard{0%,100%{opacity:0}20%,70%{opacity:1}55%{scale:1.12}}
-@keyframes bird-strike{0%{translate:0 -7vh}30%,76%{opacity:1;translate:18vw 13vh}100%{opacity:0;translate:37vw -7vh}}
-@keyframes gust{0%{opacity:0}18%{opacity:1}85%{opacity:.8}100%{opacity:0;translate:25vw 3vh;scale:1.5}}
+@keyframes bird-strike{0%,100%{translate:-50% -50%}30%{translate:17vw -7vh}52%,65%{translate:24vw -2vh}}
+@keyframes gust{0%{opacity:0}18%{opacity:1}85%{opacity:.8}100%{opacity:0;translate:28vw 3vh;scale:1.5}}
 #battle-action:disabled{opacity:.75}
 
 @media(max-width:760px){.castle{--fire-y:49%;--hero-y:54%;--hit-y:47%}}
@@ -217,7 +217,13 @@ dialog::backdrop{background:#071412a6;backdrop-filter:blur(2px)}
   .guide,.dialogue{bottom:12px}
   .stop{min-height:34px}.dialogue .primary{min-height:38px}
 }
-@media(max-width:550px){.game[data-mode=village] .world{top:52px;bottom:181px}}
+@media(max-width:900px) and (orientation:portrait){
+  .castle .world-art{object-fit:cover}
+  .world{background:linear-gradient(#111e1766,#131f19bc),url(assets/slate-village.webp) center/cover}
+  .world-map{inset:50% 0 auto;translate:0 -50%;aspect-ratio:3/2}
+  .world-map .world-art{object-fit:contain}
+  .game[data-mode=village] .world-map{top:clamp(215px,42%,440px)}
+}
 @media(max-width:340px){
   .player-frame{width:178px;grid-template-columns:32px minmax(0,1fr);gap:5px}
   .frame-title,.frame-gear,#items{gap:3px}
@@ -324,8 +330,8 @@ dialog::backdrop{background:#071412a6;backdrop-filter:blur(2px)}
 @keyframes high-five-flash{30%{opacity:1;scale:1.25}100%{opacity:0;translate:0 -11px}}
 
 /* Mira channels fire through her staff, then sends it across the hall. */
-.castle{--spell-x:42%;--spell-y:51%;--impact-x:59%;--impact-y:57%}
-.castle-companion{left:38%;top:70%;translate:-50% -88%;z-index:3;width:clamp(48px,6.6vw,101px)}
+.castle{--spell-x:34%;--spell-y:51%;--impact-x:70%;--impact-y:57%}
+.castle-companion{left:30%;top:70%;translate:-50% -88%;z-index:3;width:clamp(48px,6.6vw,101px)}
 .castle.first-person .castle-companion{visibility:hidden}
 .castle[data-effect=meteor] .castle-companion .sprite{background:url(assets/mira-cast.png) center/100% 100% no-repeat;animation:staff-cast .91s ease-in-out both}
 .spell-circle{left:var(--spell-x);top:var(--spell-y);width:clamp(30px,6vw,80px);aspect-ratio:1;translate:-50% -45%;border:3px dashed #8ef4f5;outline:2px solid #cfb4ff;border-radius:50%;box-shadow:0 0 19px #70dcfa,inset 0 0 10px #dca4ff}
@@ -338,7 +344,21 @@ dialog::backdrop{background:#071412a6;backdrop-filter:blur(2px)}
 .castle[data-effect=meteor] .dragon{animation:recoil .48s 1.28s steps(6) both}
 @keyframes staff-cast{40%,65%{translate:6px -8px;filter:drop-shadow(0 0 9px #a1f5ee)}}
 @keyframes spell-circle{0%{opacity:0;scale:.2}35%,63%{opacity:1}100%{opacity:0;scale:1.5;rotate:75deg}}
-@keyframes fireball{0%{opacity:1;transform:translate(-50%,-50%) scale(.16)}35%{opacity:1;transform:translate(7vw,-18vh) scale(.7)}87%{opacity:1;transform:translate(18vw,-3vh) scale(1)}100%{opacity:0;transform:translate(21vw,0) scale(1.2)}}
+@keyframes fireball{0%{opacity:1;transform:translate(-50%,-50%) scale(.16)}35%{opacity:1;transform:translate(11vw,-18vh) scale(.7)}87%{opacity:1;transform:translate(33vw,-3vh) scale(1)}100%{opacity:0;transform:translate(36vw,0) scale(1.2)}}
 @keyframes fire-ring{0%{opacity:.9;scale:.28}100%{opacity:0;scale:1.25}}
 @keyframes burst{0%{opacity:1;scale:.45}100%{opacity:0;scale:1.5}}
 @media(max-width:760px){.castle{--spell-y:44%;--impact-y:48%}.castle-companion{top:60%}.scene.party-joined:not([data-room=library]) .room-companion{left:auto;right:8px}}
+
+@media(max-width:550px){
+  .castle-player{left:15%;width:clamp(39px,12vw,60px)}
+  .castle-companion{width:clamp(36px,11vw,54px)}
+  .dragon{left:69%;width:37vw}
+  .battle-effects>.battle-bird{left:22%;top:39%;scale:1}
+  .castle{--fire-x:66%;--hero-y:54%}
+}
+
+@media(max-width:900px) and (max-height:540px) and (orientation:landscape){
+  .world{background:linear-gradient(#111e1775,#131f19ae),url(assets/slate-village.webp) center/cover}
+  .world-map{inset:50% auto auto 50%;width:min(100%,150dvh);aspect-ratio:3/2;translate:-50% -50%}
+  .world-map .world-art{object-fit:contain}
+}

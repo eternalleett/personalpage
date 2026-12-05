@@ -247,6 +247,7 @@ function showRoom(stop) {
   equip.textContent = collected.has(stop.id) ? 'Return to village' :
     stop.id === 'library' ? 'High-five & recruit Mira' : 'Equip ' + stop.gear;
   player.style.opacity = companion.style.opacity = '0';
+  room.returnValue = '';
   room.showModal();
   room.scrollTop = 0;
   byId('room-title').focus({ preventScroll: true });
@@ -345,8 +346,12 @@ byId('restart').addEventListener('click', restart);
 byId('close').addEventListener('click', () => room.close());
 equip.addEventListener('click', async () => {
   const stop = destination;
+  if (collected.has(stop.id)) {
+    room.close();
+    return;
+  }
   const revision = roomRevision;
-  if (stop.id === 'library' && !collected.has(stop.id)) {
+  if (stop.id === 'library') {
     equip.disabled = true;
     scene.classList.add('high-five');
     await waitForEffect(1050);
@@ -355,15 +360,19 @@ equip.addEventListener('click', async () => {
   collected.add(stop.id);
   player.querySelector('.player-gear').textContent = stop.gearIcon;
   renderGear();
-  guideTo(stops.find((stop) => !collected.has(stop.id)) ?? castle);
-  restoreFocus = byId('follow');
-  room.close();
+  room.close('advance');
 });
 room.addEventListener('close', () => {
   scene.classList.remove('high-five');
   equip.disabled = false;
   player.style.opacity = companion.style.opacity = '';
-  restoreFocus?.focus();
+  if (room.returnValue === 'advance') {
+    const follow = byId('follow');
+    follow.focus();
+    visit(stops.find((stop) => !collected.has(stop.id)) ?? castle, follow);
+  } else {
+    restoreFocus?.focus();
+  }
 });
 function waitForEffect(duration) {
   return new Promise((resolve) => setTimeout(resolve, reducedMotion.matches ? 0 : duration));
