@@ -256,14 +256,14 @@ dialog::backdrop{background:#071412a6;backdrop-filter:blur(2px)}
 @keyframes reveal-chronicle{from{opacity:0;translate:0 12px}}
 .ending-head{text-align:center}
 .ending h2{font:700 clamp(37px,6vw,69px)/.94 var(--pixel);color:#ffe6ae;text-shadow:0 4px #68443d;margin-top:8px}
-.book-shelf{display:grid;flex:1 0 auto;grid-template-columns:repeat(2,minmax(0,430px));justify-content:space-between;align-content:space-between;gap:clamp(21px,5vh,60px) clamp(31px,9vw,180px);width:min(1460px,100%);padding:6px 0 10px}
+.book-shelf{display:grid;flex:none;margin-block:auto;grid-auto-rows:1fr;grid-template-columns:repeat(2,minmax(0,430px));justify-content:space-between;gap:clamp(21px,calc(100dvh - 535px),27vh) clamp(31px,9vw,180px);width:min(1460px,100%);padding:6px 0 10px}
 .open-book{--wing-width:clamp(34px,5vw,73px);position:relative;min-width:0;color:#352b20;animation:float 1.65s var(--delay) ease-in-out infinite alternate;filter:drop-shadow(0 5px 4px #23152f90)}
 .open-book::before,.open-book::after{content:"";position:absolute;z-index:-1;top:12%;width:var(--wing-width);aspect-ratio:32/29;background:url(assets/book-wing.png) center/contain no-repeat;image-rendering:pixelated;animation:book-flap .76s var(--delay) steps(3) infinite alternate;pointer-events:none}
 .open-book::before{right:calc(100% - 7px);transform-origin:right 70%}
 .open-book::after{left:calc(100% - 7px);scale:-1 1;transform-origin:center;animation-name:book-flap-right}
 @keyframes book-flap{from{transform:rotate(6deg)}to{transform:rotate(27deg) scaleY(.83)}}
 @keyframes book-flap-right{from{transform:rotate(-6deg)}to{transform:rotate(-27deg) scaleY(.83)}}
-.book-spread{display:grid;grid-template-columns:minmax(0,42%) minmax(0,58%);align-items:stretch;isolation:isolate;min-height:125px;filter:drop-shadow(0 4px var(--cover)) drop-shadow(0 3px #412d40)}
+.book-spread{display:grid;grid-template-columns:minmax(0,42%) minmax(0,58%);align-items:stretch;isolation:isolate;min-height:125px;height:100%;filter:drop-shadow(0 4px var(--cover)) drop-shadow(0 3px #412d40)}
 .book-spread h3,.book-spread p{margin:0;padding:14px 12px 17px;overflow-wrap:anywhere}
 .book-spread h3{display:grid;align-content:center;text-align:center;font:700 clamp(16px,1.6vw,22px)/1.04 var(--pixel);color:#583827;background:linear-gradient(90deg,#e4c995 0,#ffefc4 12% 80%,#d0a873 100%);clip-path:polygon(0 7%,12% 4%,31% 1%,59% 0,81% 2%,100% 9%,100% 100%,80% 93%,58% 91%,31% 91%,0 96%)}
 .book-spread h3::before{content:"◆";font-size:15px;color:#80552f;margin-bottom:6px}

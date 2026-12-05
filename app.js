@@ -56,10 +56,10 @@ const encounter = [
 ];
 
 const chronicle = [
-  { title: 'Meet Jeffrey', color: '#d8a84e', text: 'I’m a business analyst. I turn complex business needs into clear decisions, usable designs, and work that teams can test.' },
-  { title: 'Design & Workflows', color: '#cc8592', text: 'I map user journeys, prototype screens, and design workflows that make roles, handoffs, and exceptions easier to understand.' },
-  { title: 'Requirements & Docs', color: '#82baaa', text: 'I turn shared requirements into functional specifications and review the rules, exceptions, and acceptance criteria with design, engineering, and QA.' },
-  { title: 'AI-Assisted Analysis', color: '#a998d0', text: 'I use AI to organize notes, draft requirements, and surface gaps. I check the output against source material and stakeholder feedback.' },
+  { title: 'Meet Jeffrey', color: '#d8a84e', text: 'Business analyst. I turn complex needs into clear, testable plans.' },
+  { title: 'Design & Workflows', color: '#cc8592', text: 'I map user journeys, prototype screens, and simplify handoffs.' },
+  { title: 'Requirements & Docs', color: '#82baaa', text: 'I turn requirements into functional specs and review them with teammates.' },
+  { title: 'AI-Assisted Analysis', color: '#a998d0', text: 'I use AI to draft requirements, spot gaps, and check against sources.' },
 ];
 
 const byId = (id) => document.getElementById(id);
